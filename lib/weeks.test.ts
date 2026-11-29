@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import { strict as assert } from 'node:assert';
-import { hiddenFromStaff, weekTitle } from './weeks';
+import { hiddenFromStaff, weekTitle, weekTitleShort, formatActionLabel } from './weeks';
 import { bookingBlocks, requestValid } from './swaps';
 test('week visibility uses the Sunday boundary and archive overrides',()=>{
  const week={start_date:'2026-03-23'};
@@ -26,4 +26,14 @@ test('week titles avoid repeating default labels',()=>{
  assert.equal(weekTitle({...week,label:title.toUpperCase()}),title);
  assert.equal(weekTitle({...week,label:`Autumn: ${title}`}),title);
  assert.equal(weekTitle({...week,label:'Concert week'}),'Concert week · 23 November 2026');
+});
+
+test('short week titles fit a mobile select',()=>{
+ assert.equal(weekTitleShort({start_date:'2026-11-16'}),'16–20 Nov 2026');
+ assert.equal(weekTitleShort({start_date:'2026-11-16',label:'Exam Week'}),'Exam Week · 16–20 Nov 2026');
+ assert.equal(weekTitleShort({start_date:'2025-12-29'}),'29 Dec 2025–2 Jan 2026');
+});
+test('audit actions get readable labels',()=>{
+ assert.equal(formatActionLabel('createWeek'),'Create week');
+ assert.equal(formatActionLabel('accept swap'),'Accept swap');
 });
