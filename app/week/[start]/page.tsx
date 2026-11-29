@@ -53,7 +53,6 @@ export default async function WeekPage({ params, searchParams }: { params: Promi
               {label ? <span className="label-pill">{label}</span> : null}
             </div>
           </div>
-          <Link className="button" href={`/week/${start}/print`}>↗ &nbsp;Print</Link>
         </div>
         <div className="week-bar">
           <div className="week-picker">
@@ -78,6 +77,7 @@ export default async function WeekPage({ params, searchParams }: { params: Promi
             <span><i className="legend-label"/>Room note or label</span>
             <span><b>•</b> Changed this week</span>
           </div>
+          <Link className="button toolbar-print" href={`/week/${start}/print`}>↗ &nbsp;Print</Link>
         </div>
         {week.archived_at
           ? <p className="status-banner warning">Archived – read only. Restore it from <Link className="notice-link" href="/admin#archive">Admin › Archive</Link> to make changes.</p>
