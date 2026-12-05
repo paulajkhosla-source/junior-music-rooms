@@ -328,12 +328,16 @@ label input:not([type=checkbox]), label select { display: block; width: 100%; ma
 }
 .booking-table { width: 100%; border-collapse: separate; border-spacing: 3px; table-layout: fixed; min-width: 780px; font-size: 12px; font-variant-numeric: tabular-nums; }
 .booking-table th, .booking-table td { border: 0; text-align: center; height: 38px; background: transparent; }
+/* Sticky containing block is .table-scroll (overflow-x: auto), not the
+   viewport. top must stay 0 so the room header remains the first row.
+   A viewport-style offset (sticky-offset + 44px) pushed it down through
+   the first slots on viewports wider than 760px (desktop and iPad). */
 .booking-table thead th {
   background: var(--bg-subtle);
   color: var(--ink-secondary);
   font-size: 11px;
   position: sticky;
-  top: calc(var(--sticky-offset) + 44px);
+  top: 0;
   z-index: 2;
   border-radius: var(--r-sm);
 }
